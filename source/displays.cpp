@@ -2611,11 +2611,23 @@ static const char *getASEPayloadReqsMessage()
     // Check if the player has stayed at an Inn exactly `two` times, which is kept track of by `GSW(1)` in the save, which is at
     // `0x80B11AA1`. Also check if the previous bytes are all 0, as combining all of these makes the `RETURN()` script value.
     const uint8_t *scriptReturnAddress = reinterpret_cast<const uint8_t *>(0x80B11AA1);
-    constexpr int32_t scriptReturnValue = 0x00000002; // RETURN()
 
-    if (memcmp(scriptReturnAddress, &scriptReturnValue, sizeof(int32_t)) != 0)
+    // Check the previous bytes first
+    if ((scriptReturnAddress[0] != 0) || (scriptReturnAddress[1] != 0) || (scriptReturnAddress[2] != 0))
+    {
+        return "Inn value corrupted";
+    }
+
+    // Check how many times the player stayed at Inns
+    const uint8_t timesStayedAtInn = scriptReturnAddress[3];
+
+    if (timesStayedAtInn < 2)
     {
         return "Need to stay at Inn";
+    }
+    else if (timesStayedAtInn > 2)
+    {
+        return "Too many Inn stays";
     }
 
     // Check if all of the required star pieces and shine sprites have been collected. This should cause bytes `0x80B11956` to
@@ -2689,7 +2701,7 @@ static void drawArbitraryScriptExecution(CameraId cameraId, void *user)
 
 #ifdef TTYD_JP
         uint32_t otherReqsColor = getColorWhite(0xFF);
-
+#endif
         if (displaysPtr->enabledFlagIsSet(
                 DisplaysEnabledFlag::DISPLAYS_ENABLED_FLAG_ARBITRARY_SCRIPT_EXECUTION_ADJUST_VALUES_COLORS))
         {
@@ -2706,6 +2718,7 @@ static void drawArbitraryScriptExecution(CameraId cameraId, void *user)
                 opcodeColor = getColorGreen(0xFF);
             }
 
+#ifdef TTYD_JP
             // Get the color to use for `nextCommandPtr`, which should be green if the value is any value between
             // 0xC0B11806-0xC0B11956 such that it is 4 byte-aligned (0xC0B11806 + 4*n)
             const uint32_t nextCommandPtrRaw = reinterpret_cast<uint32_t>(entryPtr->nextCommandPtr);
@@ -2717,6 +2730,7 @@ static void drawArbitraryScriptExecution(CameraId cameraId, void *user)
             {
                 nextCommandPtrColor = getColorGreen(0xFF);
             }
+#endif
 
             // Get the color to use for the `thread id`, in which it should be green if it is 0x000000FF
             if (entryPtr->threadId == 0xFF)
@@ -2731,14 +2745,16 @@ static void drawArbitraryScriptExecution(CameraId cameraId, void *user)
                 timesColor = getColorGreen(0xFF);
             }
 
+#ifdef TTYD_JP
             // Get the color to use for the other reqs text, in which it should be green if the text of `gAseAllOtherReqsMet` is
             // returned
             if (strcmp(otherReqsMessage, gAseAllOtherReqsMet) == 0)
             {
                 otherReqsColor = getColorGreen(0xFF);
             }
-        }
 #endif
+        }
+
         // clang-format off
         const char *format = "Flags: <col %x>%s\n"
                              "Opcode: <col %" PRIx32 ">0x%02" PRIX8 "\n"
