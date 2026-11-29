@@ -1,4 +1,8 @@
 # User manual
+* This user manual is for the standard build of the project. If you are looking for the user manual for the **Arbitrary Script Execution (ASE)** build, it can be found [here](https://github.com/Zephiles/TTYD-Practice-Codes/blob/ASE/USER_MANUAL.md).
+
+* This build is handled completely separate from the **ASE** build, and both that build and that build's **settings** file can be on the memory card at the same time as this build without conflicting with each other.
+
 # Important Notice
 As of **v4.0**, the following has changed:
 
@@ -113,11 +117,11 @@ This menu allows you to modify your entire inventory, including standard items, 
 
 23. **Allow Running From Any Battle** allows you to run from any battle, even if the battle would normally not allow this.
 
-24. **Simulate AMW - Mario Zero Hitbox - Paper Mode** allows you to simulate doing the `Arbitrary Memory Write` glitch, specifically for getting the result of Mario's hitbox being set to 0 upon leaving `Paper Mode`.
+24. **Simulate AMW - Zero Hitbox - Paper Mode** allows you to simulate doing the `Arbitrary Memory Write` glitch, specifically for getting the result of Mario's hitbox being set to 0 upon leaving `Paper Mode`.
 
-25. **Simulate AMW - Mario Zero Hitbox - Room Transition** allows you to simulate doing the `Arbitrary Memory Write` glitch, specifically for getting the result of Mario's hitbox being set to 0 upon going through a room transition.
+25. **Simulate AMW - Zero Hitbox - Room Transition** allows you to simulate doing the `Arbitrary Memory Write` glitch, specifically for getting the result of Mario's hitbox being set to 0 upon going through a room transition.
 
-26. **Simulate AMW - Mario Airwalk** allows you to simulate doing the `Arbitrary Memory Write` glitch, specifically for getting the result of Mario being able to walk on air upon walking off a non-sloped ledge.
+26. **Simulate AMW - Airwalk** allows you to simulate doing the `Arbitrary Memory Write` glitch, specifically for getting the result of Mario being able to walk on air upon walking off a non-sloped ledge.
 
 27. **Glitz Pit Manager** allows you to modify various things regarding to the Glitz Pit:
 
@@ -266,9 +270,11 @@ This menu allows you to change the **HP**, **Max HP**, **FP**, **Max FP**, **hel
 
 16. **Hit Check Visualization** displays lines for collision detections for anything that runs through the **hitCheckVecFilter** function.
 
-17. **Yoshi Skip** displays various information about performing this skip. The main timer (labeled **YST**) is set to reset and start running once you leave a battle, and pauses once you press A. You can also manually reset this timer by holding its button combination for two seconds.
+17. **evtID Variable** displays the current value of the **evtID** global variable. The value can be displayed in either decimal or hexadecimal, and can also be modified, in which the modification will be applied on the next room transition/reload.
 
-18. **Palace Skip** displays various information about performing this skip. The display contains the following:
+18. **Yoshi Skip** displays various information about performing this skip. The main timer (labeled **YST**) is set to reset and start running once you leave a battle, and pauses once you press A. You can also manually reset this timer by holding its button combination for two seconds.
+
+19. **Palace Skip** displays various information about performing this skip. The display contains the following:
 
     * The main timer (labeled **PST**) is set to reset and start once you leave the pause menu, and pauses once you press X. You can also manually reset this timer by holding its button combination for two seconds.
     
@@ -278,9 +284,9 @@ This menu allows you to change the **HP**, **Max HP**, **FP**, **Max FP**, **hel
     
     * **ParY** keeps track of your partner's Y coordinate.
 
-19. **Palace Skip (Minimal)** displays only the main timer (labeled **PST**) that the standard **Palace Skip** display shows. You can also manually reset this timer by holding its button combination for two seconds.
+20. **Palace Skip (Minimal)** displays only the main timer (labeled **PST**) that the standard **Palace Skip** display shows. You can also manually reset this timer by holding its button combination for two seconds.
 
-20. **Arbitrary Memory Write** displays various information about performing this glitch. The display contains the following:
+21. **Arbitrary Memory Write** displays various information about performing this glitch. The display contains the following:
 
     * The pause timer (labeled **PT**) is set to reset and start once you leave the pause menu.
     
@@ -298,7 +304,7 @@ This menu allows you to change the **HP**, **Max HP**, **FP**, **Max FP**, **hel
 
 * When an **AMW** is being performed, a patch is applied to allow it to properly overwrite memory that would be overwritten under vanilla circumstances (as loading this mod into memory causes dynamic memory to start at a different memory address), and another patch is applied to remove the chance of the glitch randomly failing at the very end due to a check against a timer.
 
-21. **Jabbi Hive Skip** displays various information about performing this skip. The display contains the following:
+22. **Jabbi Hive Skip** displays various information about performing this skip. The display contains the following:
 
     * The first field tells you how well your pause jump was (pressed **D-Pad Left** first, pressed **A** first, or pressed both buttons at the same time).
     
@@ -308,7 +314,7 @@ This menu allows you to change the **HP**, **Max HP**, **FP**, **Max FP**, **hel
     
     * All of the information in this display can be reset by pressing its button combination three times consecutively.
 
-22. **Bridge Skip** displays various information about performing this skip. The display contains the following:
+23. **Bridge Skip** displays various information about performing this skip. The display contains the following:
 
     * The first field in this display is how many frames early/late you were with pressing A. If you press A on the correct frame, then the counter will remain at 0. You can also manually reset this counter by holding its button combination for two seconds.
     
@@ -316,7 +322,7 @@ This menu allows you to change the **HP**, **Max HP**, **FP**, **Max FP**, **hel
 
 * Note: **Bridge Skip** will be possible in the **PAL** version of the game when this display is active.
 
-23. **Blimp Ticket Skip** displays various information about performing this skip. The display contains the following:
+24. **Blimp Ticket Skip** displays various information about performing this skip. The display contains the following:
 
     * The up-right timer (labeled **URT**) is set to reset and start running once you leave the pause menu, and pauses once the held stick angle reaches 25 or higher on **JP**, and 27 or higher on **US**/**EU**.
     
@@ -407,7 +413,7 @@ There are several other changes that have been made outside of the menu:
 
 5. The heaps used in the game are checked every frame, and messages are displayed on-screen when errors are found.
 
-6. A function in the game called **npcNameToPtr** can sometimes return an improper pointer, so an error message will be displayed on-screen when this happens. The message will be displayed for about 5 seconds.
+6. Two functions in the game called **npcNameToPtr** and **mobjNameToPtr** respectively can sometimes return an improper pointer, so an error message will be displayed on-screen when this happens. The message will be displayed for about 5 seconds.
 
 7. A function in the game called **animPoseMain** will crash if a negative value is passed to it, so the function will be prevented from running to avoid the crash, and an error message will be displayed on-screen when this would occur. The message will be displayed for about 5 seconds.
 
@@ -424,6 +430,10 @@ There are several other changes that have been made outside of the menu:
     * In some instances where the game tries to apply light effects to partners and/or followers, but one or neither of them are actually spawned, then they will be spawned automatically. When the game needs to spawn a partner for this, it will spawn Goombella. When it needs to spawn a follower for this, it will spawn the Craw follower.
     
     * When defeating Blooper with an attack that causes both the body and the left tentacle to be defeated at roughly the same time.
+    
+    * When breaking any of the yellow blocks in Glitzville via a hammer spin (in which the game could sometimes freeze).
+    
+    * When blowing the punis in the bubble room in The Great Tree (in which the game could sometimes crash after the bubbles around the punis popped).
 
 9. The cutscene before the final Shadow Queen fight has been adjusted to prevent one of the game's heaps from becoming corrupted, in which less textboxes will appear at the start of the cutscene. Similarly, the cutscenes in Fahr Outpost and The Great Tree before the final Shadow Queen fight have also been adjusted to prevent one of the game's heaps from becoming corrupted, in which the textboxes that appear in those cutscenes will appear less frequently.
 

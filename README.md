@@ -5,6 +5,8 @@
 ## Overview
 This is a project that I have made for the GameCube version of Paper Mario: The Thousand-Year Door. It is the equivalent of a practice rom, but is loaded from the memory card rather than being applied to an iso.
 
+Note that this specific readme is for the standard build of the project. If you are looking for the readme for the **Arbitrary Script Execution (ASE)** build, it can be found [here](https://github.com/Zephiles/TTYD-Practice-Codes/blob/ASE/README.md).
+
 ## Download
 The latest release can be found on the [releases page](https://github.com/Zephiles/TTYD-Practice-Codes/releases).
 
