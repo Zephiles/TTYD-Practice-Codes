@@ -4712,7 +4712,7 @@ static void runDisplayDrawFuncs(CameraId cameraId, void *user)
 
     // If `defaultPosYErrors` is currently below `DISPLAYS_DEFAULT_POS_Y_TOP`, then move `defaultPosYTopLeft` down to prevent
     // overlapping from occuring between errors and stuff on the top lines. This functionality relies on
-    // `DRAW_ORDER_DISPLAY_ERRORS` to be lower than `DRAW_ORDER_DISPLAYS` in `mod.h`, as lower numbers are drawn first, so the
+    // `DRAW_ORDER_DISPLAY_ERRORS` being lower than `DRAW_ORDER_DISPLAYS` in `mod.h`, as lower numbers are drawn first, so the
     // errors would be drawn before the regular displays here.
     Displays *displaysPtr = gDisplays;
     const float errorsPosY = displaysPtr->getErrorTextPosY();
