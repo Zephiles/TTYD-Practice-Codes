@@ -5,11 +5,13 @@
 ## Overview
 This is a project that I have made for the GameCube version of Paper Mario: The Thousand-Year Door. It is the equivalent of a practice rom, but is loaded from the memory card rather than being applied to an iso.
 
+Note that this specific readme is for the **Arbitrary Script Execution (ASE)** build of the project. If you are looking for the readme for the standard build, it can be found [here](https://github.com/Zephiles/TTYD-Practice-Codes/blob/master/README.md).
+
 ## Download
-The latest release can be found on the [releases page](https://github.com/Zephiles/TTYD-Practice-Codes/releases).
+The latest **Arbitrary Script Execution (ASE)** release can be found on the [releases page](https://github.com/Zephiles/TTYD-Practice-Codes/releases).
 
 ## Usage
-See the [user manual](https://github.com/Zephiles/TTYD-Practice-Codes/blob/master/USER_MANUAL.md).
+See the [user manual](https://github.com/Zephiles/TTYD-Practice-Codes/blob/ASE/USER_MANUAL.md).
 
 ## Prerequisites
 To build this, you need to have **devkitPPC** and **Python 3** installed. Instructions for installing **devkitPPC** can be found [here](https://devkitpro.org/wiki/Getting_Started), and **Python 3** can be downloaded from [here](https://www.python.org/downloads/). You also need to install **pyelf2rel** in Python (in which you specifically need at least version **1.1.0**), which can be found [here](https://pypi.org/project/pyelf2rel/).
