@@ -48,7 +48,7 @@ extern "C"
     void asmAMWGetProperPointerSoundSongStopChStart();
     void asmAMWGetProperPointerSoundSongStopChBranchBack();
 
-    void asmHandleTubeModeStorage();
+    // void asmHandleTubeModeStorage();
 
 #ifdef TTYD_EU
     void asmJumpOnWaterStart();
@@ -93,7 +93,7 @@ extern "C"
                                                    uint32_t multipliedIndex,
                                                    AMWCoordinateWriteAddressDisplay::FunctionCaller funcCaller);
 
-    bool cHandleTubeModeStorage();
+    // bool cHandleTubeModeStorage();
 
     // Misc assembly functions
     void asmSetTime(OSTime time);

@@ -177,6 +177,7 @@ class WarpsMenu
     uint8_t *getCurrentIndexPtr() { return &this->currentIndex; }
     void setCurrentIndex(uint32_t index) { this->currentIndex = static_cast<uint8_t>(index); }
 
+    /*
     uint32_t getSelectedIndex() const { return this->selectedIndex; }
     void setSelectedIndex(uint32_t index) { this->selectedIndex = static_cast<uint8_t>(index); }
 
@@ -184,10 +185,11 @@ class WarpsMenu
     void setCurrentPage(uint32_t page) { this->currentPage = static_cast<uint8_t>(page); }
 
     char *getStateNamePtr() { return this->stateName; }
+    */
 
     bool initSwapMoveStates(Menu *menuPtr);
     void initErrorWindow(const char *text);
-    void customStatesFlagSetControls(MenuButtonInput button);
+    // void customStatesFlagSetControls(MenuButtonInput button);
 
    private:
     ValueEditor valueEditor;
@@ -197,10 +199,13 @@ class WarpsMenu
     MenuAutoIncrement autoIncrement;
 
     uint8_t currentIndex;
+
+    /*
     uint8_t selectedIndex; // Custom States
     uint8_t currentPage;   // Custom States
 
     char stateName[CUSTOM_STATE_NAME_SIZE + 1]; // Custom States - Temporary name buffer
+    */
 };
 
 extern WarpsMenu *gWarpsMenu;

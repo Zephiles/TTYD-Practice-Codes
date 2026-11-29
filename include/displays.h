@@ -451,6 +451,7 @@ class AMWCoordinateWriteAddressDisplay
     AMWCoordinateWriteAddressDisplay() {}
     ~AMWCoordinateWriteAddressDisplay() {}
 
+    /*
 #ifdef TTYD_EU
     static uint32_t getAMWVanillaPtrRaw(AMWCoordinateWriteAddressDisplay::FunctionCaller funcCaller);
 #else
@@ -497,6 +498,7 @@ class AMWCoordinateWriteAddressDisplay
         return vanillaPointerRaw;
     }
 #endif
+    */
 
     INLINE_FUNC void init(uint32_t addressRaw, AMWCoordinateWriteAddressDisplay::FunctionCaller funcCaller)
     {
@@ -611,6 +613,7 @@ class EnemyEncounterNotifierDisplay
     uint16_t timer;
 };
 
+/*
 class HitCheckResult
 {
    public:
@@ -698,6 +701,7 @@ class HitCheckVisualizationDisplay
     uint32_t missesColor;
     uint16_t entryCount;
 };
+*/
 
 class JumpStorageDisplay
 {
@@ -763,6 +767,7 @@ class GuardSuperguardTimingDisplay
     uint8_t lastBFrame;
 };
 
+/*
 class YoshiSkipDisplay
 {
    public:
@@ -781,6 +786,7 @@ class YoshiSkipDisplay
     uint16_t timer;
     uint16_t counter;
 };
+*/
 
 class PalaceSkipDisplay
 {
@@ -900,6 +906,7 @@ class BridgeSkipDisplay
     uint16_t counter;
 };
 
+/*
 class BlimpTicketSkipDisplay
 {
    public:
@@ -923,6 +930,7 @@ class BlimpTicketSkipDisplay
     uint16_t straightUpTimer;
     uint16_t counter;
 };
+*/
 
 class ErrorTextDisplay
 {

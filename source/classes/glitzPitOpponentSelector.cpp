@@ -1,3 +1,5 @@
+#if 0
+
 #include "mod.h"
 #include "classes/glitzPitOpponentSelector.h"
 #include "classes/window.h"
@@ -112,3 +114,5 @@ int32_t GlitzPitOpponentSelector::indexToGlitzPitOpponent(int32_t index)
 
     return index;
 }
+
+#endif

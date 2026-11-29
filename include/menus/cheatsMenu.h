@@ -143,8 +143,8 @@ class CheatsMenu
     ValueEditor *getValueEditorPtr() { return &this->valueEditor; }
     ButtonComboEditor *getButtonComboEditorPtr() { return &this->buttonComboEditor; }
     ConfirmationWindow *getConfirmationWindowPtr() { return &this->confirmationWindow; }
-    GlitzPitOpponentSelector *getGlitzPitOpponentSelectorPtr() { return &this->glitzPitOpponentSelector; }
-    GlitzPitConditionSelector *getGlitzPitConditionSelectorPtr() { return &this->glitzPitConditionSelector; }
+    // GlitzPitOpponentSelector *getGlitzPitOpponentSelectorPtr() { return &this->glitzPitOpponentSelector; }
+    // GlitzPitConditionSelector *getGlitzPitConditionSelectorPtr() { return &this->glitzPitConditionSelector; }
     ErrorWindow *getErrorWindowPtr() { return &this->errorWindow; }
 
     MenuAutoIncrement *getAutoIncrementPtr() { return &this->autoIncrement; }
@@ -166,8 +166,8 @@ class CheatsMenu
     ValueEditor valueEditor;
     ButtonComboEditor buttonComboEditor;
     ConfirmationWindow confirmationWindow;
-    GlitzPitOpponentSelector glitzPitOpponentSelector;
-    GlitzPitConditionSelector glitzPitConditionSelector;
+    // GlitzPitOpponentSelector glitzPitOpponentSelector;
+    // GlitzPitConditionSelector glitzPitConditionSelector;
     ErrorWindow errorWindow;
 
     MenuAutoIncrement autoIncrement;
@@ -224,28 +224,20 @@ bool getStageString(char *stageNameBuffer, uint32_t stageNameSize, uint32_t sequ
 
 void drawStageAndEvent(uint32_t sequencePosition, float posX, float posY);
 
-/*
 // cheatsModifyMariosCoordinates
-void cheatsMenuModifyMariosCoordinatesInit(Menu *menuPtr);
-*/
+// void cheatsMenuModifyMariosCoordinatesInit(Menu *menuPtr);
 
-/*
 // cheatsFrameAdvance
-void cheatsMenuFrameAdvanceInit(Menu *menuPtr);
-*/
+// void cheatsMenuFrameAdvanceInit(Menu *menuPtr);
 
-/*
 // cheatsGenerateLagSpike
-void cheatsMenuGenerateLagSpikeInit(Menu *menuPtr);
-*/
+// void cheatsMenuGenerateLagSpikeInit(Menu *menuPtr);
 
 // cheatsSimulateArbitraryMemoryWrite
 void cheatsMenuSimulateArbitraryMemoryWriteInit(Menu *menuPtr);
 
-/*
 // cheatsGlitzPitManager
-void cheatsMenuGlitzPitManagerInit(Menu *menuPtr);
-*/
+// void cheatsMenuGlitzPitManagerInit(Menu *menuPtr);
 
 // cheatsDisableCertainSounds
 void cheatsMenuDisableCertainSoundsInit(Menu *menuPtr);

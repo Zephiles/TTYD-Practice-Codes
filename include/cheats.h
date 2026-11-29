@@ -167,6 +167,7 @@ class ForceNpcItemDropCheat
     ItemId item;
 };
 
+/*
 #define LAG_SPIKE_DEFAULT_DURATION 468
 #define LAG_SPIKE_MAX_DURATION 10000
 class GenerateLagSpikeCheat
@@ -181,6 +182,7 @@ class GenerateLagSpikeCheat
    private:
     uint16_t duration;
 };
+*/
 
 class SpeedUpMarioCheat
 {
@@ -261,6 +263,7 @@ class SpawnItemCheat
     ValueEditor *valueEditor;
 };
 
+/*
 class FrameAdvancePrevInputs
 {
    public:
@@ -327,6 +330,7 @@ class FrameAdvanceCheat
    private:
     FrameAdvancePrevInputs *prevInputs;
 };
+*/
 
 #define TOTAL_LOCK_FLAGS_OPTIONS (CheatsMiscFlag::CHEATS_MISC_FLAG_LOCK_LSWF - CheatsMiscFlag::CHEATS_MISC_FLAG_LOCK_GSW + 1)
 class LockFlagsCheat
@@ -400,6 +404,7 @@ class LockFlagsCheat
     uint16_t sequencePosition; // The sequence position is handled separately in the GSWs, so need to back it up separately
 };
 
+/*
 class ClearAreaFlagsCheat
 {
    public:
@@ -412,6 +417,7 @@ class ClearAreaFlagsCheat
    private:
     uint8_t selectedArea;
 };
+*/
 
 class Cheats
 {

@@ -82,6 +82,7 @@ const uint8_t gMemoryUsageFlagsArray[DISPLAYS_TOTAL_HEAPS] = {
 static const char *gAseAllOtherReqsMet = "All other reqs met";
 #endif
 
+/*
 #ifdef TTYD_EU
 uint32_t AMWCoordinateWriteAddressDisplay::getAMWVanillaPtrRaw(AMWCoordinateWriteAddressDisplay::FunctionCaller funcCaller)
 {
@@ -154,6 +155,7 @@ uint32_t AMWCoordinateWriteAddressDisplay::getAMWVanillaPtrRaw(AMWCoordinateWrit
     return vanillaPointerRaw;
 }
 #endif
+*/
 
 bool ArbitraryScriptExecution::applyStoredValues() const
 {

@@ -1,3 +1,5 @@
+#if 0
+
 #include "mod.h"
 #include "classes/glitzPitConditionSelector.h"
 #include "classes/window.h"
@@ -182,3 +184,5 @@ void GlitzPitConditionSelector::getAdjustedConditionText(char *bufferOut, uint32
         copyStringAndNullTerminate(bufferOut, bufferSize, gGlitzPitConditions[conditionIndex]);
     }
 }
+
+#endif

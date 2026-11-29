@@ -38,7 +38,7 @@
         ((flagsPtr)[(flag) / bitsPerWord] ^= (1UL << ((flag) % bitsPerWord))); \
     } while (0)
 
-#define VERSION_STRING "v4.3.1-dev24 (ASE Edition)"
+#define VERSION_STRING "v4.3.1-dev25 (ASE Edition)"
 
 // Order in which things are drawn; drawn from lowest to highest
 
@@ -117,6 +117,7 @@ enum ModSaveFlag
 #define TOTAL_MOD_SAVE_FLAGS ModSaveFlag::MOD_SAVE_FLAG_MAX_VALUE
 #define MOD_SAVE_FLAGS_ARRAY_SIZE intCeil(TOTAL_MOD_SAVE_FLAGS, sizeof(uint32_t) * 8)
 
+/*
 class GlitzPitVariables
 {
    public:
@@ -135,6 +136,7 @@ class GlitzPitVariables
     RankingControllFunc rankingControllFuncPtr;
     uint8_t marioRank;
 };
+*/
 
 class WarpByEvent
 {
@@ -149,6 +151,7 @@ class WarpByEvent
     uint16_t index; // Value Editor
 };
 
+/*
 #define WARP_BY_INDEX_ENTRANCE_LIST_SIZE 32
 class WarpByIndex
 {
@@ -190,6 +193,7 @@ class WarpByIndex
     uint8_t totalEntrances;
     char unusedMapName[9]; // 8 bytes for unusedMapName, 1 byte for null
 };
+*/
 
 class Mod
 {
@@ -209,7 +213,7 @@ class Mod
     uint32_t getNewEvtIdValue() const { return this->newEvtIdValue; }
     void setNewEvtIdValue(uint32_t id) { this->newEvtIdValue = id; }
 
-    WarpByIndex *getWarpByIndexPtr() { return &this->warpByIndex; }
+    // WarpByIndex *getWarpByIndexPtr() { return &this->warpByIndex; }
     WarpByEvent *getWarpByEventPtr() { return &this->warpByEvent; }
 
     INLINE_FUNC bool flagIsSet(uint32_t flag) const
@@ -334,7 +338,7 @@ class Mod
     uint32_t flags[MOD_FLAGS_ARRAY_SIZE];
     uint32_t saveFlags[MOD_SAVE_FLAGS_ARRAY_SIZE];
     uint32_t newEvtIdValue; // evtID Variable display, value set to be changed on next room transition/reload
-    WarpByIndex warpByIndex;
+    // WarpByIndex warpByIndex;
     WarpByEvent warpByEvent;
 };
 

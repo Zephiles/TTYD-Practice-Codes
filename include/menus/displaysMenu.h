@@ -156,10 +156,8 @@ void displaysMenuOnScreenTimerInit(Menu *menuPtr);
 // displaysMemoryUsage
 void displaysMenuMemoryUsageInit(Menu *menuPtr);
 
-/*
 // displaysHitCheckVisualization
-void displaysMenuHitCheckVisualizationInit(Menu *menuPtr);
-*/
+// void displaysMenuHitCheckVisualizationInit(Menu *menuPtr);
 
 // displaysAdjustManualPosition
 void displaysAdjustManualPositionInit(Menu *menuPtr);
