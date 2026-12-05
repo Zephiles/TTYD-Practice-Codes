@@ -77,13 +77,6 @@ const uint8_t gMemoryUsageFlagsArray[DISPLAYS_TOTAL_HEAPS] = {
 #endif
 };
 
-/*
-#ifdef TTYD_JP
-// To be used in `getASEPayloadReqsMessage` and `drawArbitraryScriptExecution`
-static const char *gAseAllOtherReqsMet = "All other reqs met";
-#endif
-*/
-
 #ifdef TTYD_EU
 uint32_t AMWCoordinateWriteAddressDisplay::getAMWVanillaPtrRaw(AMWCoordinateWriteAddressDisplay::FunctionCaller funcCaller)
 {
@@ -2594,7 +2587,7 @@ EVT_DEFINE_USER_FUNC(aseTriggerChecker)
     return ret;
 }
 
-static const char *getASEPayloadReqsMessage()
+bool getASEPayloadReqsMessage(char *stringOut, uint32_t stringSize)
 {
     // Check if bytes `0x80B118C6` to `0x80B11955` (inclusive) are all `zero`, which should be the case if no extra `Shine
     // Sprites` were obtained
@@ -2604,7 +2597,8 @@ static const char *getASEPayloadReqsMessage()
     {
         if (*ptr != 0)
         {
-            return "Extra bad data set";
+            copyStringAndNullTerminate(stringOut, stringSize, "Extra bad data set");
+            return false;
         }
     }
 
@@ -2615,7 +2609,8 @@ static const char *getASEPayloadReqsMessage()
     // Check the previous bytes first
     if ((scriptReturnAddress[0] != 0) || (scriptReturnAddress[1] != 0) || (scriptReturnAddress[2] != 0))
     {
-        return "Inn value corrupted";
+        copyStringAndNullTerminate(stringOut, stringSize, "Inn value corrupted");
+        return false;
     }
 
     // Check how many times the player stayed at Inns
@@ -2623,11 +2618,13 @@ static const char *getASEPayloadReqsMessage()
 
     if (timesStayedAtInn < 2)
     {
-        return "Need to stay at Inn";
+        copyStringAndNullTerminate(stringOut, stringSize, "Need to stay at Inn");
+        return false;
     }
     else if (timesStayedAtInn > 2)
     {
-        return "Too many Inn stays";
+        copyStringAndNullTerminate(stringOut, stringSize, "Too many Inn stays");
+        return false;
     }
 
     // Check if all of the required star pieces and shine sprites have been collected. This should cause bytes `0x80B11956` to
@@ -2637,17 +2634,20 @@ static const char *getASEPayloadReqsMessage()
 
     if (memcmp(piecesShinesDataPtr, neededValues, sizeof(neededValues)) != 0)
     {
-        return "Need Star Pieces/Shines";
+        copyStringAndNullTerminate(stringOut, stringSize, "Need Star Pieces/Shines");
+        return false;
     }
 
     // Check if `priIDTbl[3]` is `0xFF`, which should be set upon doing the pause for ASE in Merlon's house
     if (priIDTbl[3] != 0xFF)
     {
-        return "priIDTbl[3] is not 0xFF";
+        copyStringAndNullTerminate(stringOut, stringSize, "priIDTbl[3] is not 0xFF");
+        return false;
     }
 
     // All reqs met
-    return gAseAllOtherReqsMet;
+    copyStringAndNullTerminate(stringOut, stringSize, "All other reqs met");
+    return true;
 }
 #endif
 
@@ -2689,7 +2689,8 @@ static void drawArbitraryScriptExecution(CameraId cameraId, void *user)
 
 #ifdef TTYD_JP
         // Get the text for checking if the other requirements for ASE have been met
-        const char *otherReqsMessage = getASEPayloadReqsMessage();
+        char otherReqsMessage[32];
+        const bool otherReqsMet = getASEPayloadReqsMessage(otherReqsMessage, sizeof(otherReqsMessage));
 #endif
 
         // Set up the colors to use for the values
@@ -2746,9 +2747,9 @@ static void drawArbitraryScriptExecution(CameraId cameraId, void *user)
             }
 
 #ifdef TTYD_JP
-            // Get the color to use for the other reqs text, in which it should be green if the text of `gAseAllOtherReqsMet` is
-            // returned
-            if (strcmp(otherReqsMessage, gAseAllOtherReqsMet) == 0)
+            // Get the color to use for the other reqs text, in which it should be green if `getASEPayloadReqsMessage` returned
+            // `true`
+            if (otherReqsMet)
             {
                 otherReqsColor = getColorGreen(0xFF);
             }
