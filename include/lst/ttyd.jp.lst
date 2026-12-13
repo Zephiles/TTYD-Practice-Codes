@@ -2398,6 +2398,16 @@
 8011500C:BattlePadManager
 // 8011505C:BattlePadInit
 
+// battle_sub.o
+// 8011FED8:btlsubResetMoveColorLvAll
+8011FF2C:BattleTransID
+// 8011FFE0:BtlCompForwardLv
+// 80120034:intpl_sub
+// 801206B0:btlMovePos
+// 8012075C:atan2f_safety
+// 801207E0:cosfd
+// 80120814:sinfd
+
 // battle_unit.o
 // 80120848:BtlUnit_CheckShadowGuard
 // 80120884:BtlUnit_EnemyItemCanUseCheck

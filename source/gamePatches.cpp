@@ -31,6 +31,8 @@
 #include "ttyd/mariost.h"
 #include "ttyd/battle_event_cmd.h"
 #include "ttyd/evtmgr.h"
+#include "ttyd/evtmgr_cmd.h"
+#include "ttyd/battle_sub.h"
 #include "menus/cheatsMenu.h"
 #include "menus/warpsMenu.h"
 #include "menus/battlesMenu.h"
@@ -286,26 +288,25 @@ int32_t fixMarioKeyOn()
     return g_marioKeyOn_trampoline();
 }
 
-static EVT_DEFINE_USER_FUNC(blooper_btlevtcmd_GetUnitWork)
+static EVT_DEFINE_USER_FUNC(blooperCrashFix)
 {
     // The args should already be set up for `btlevtcmd_GetUnitWork`
-    btlevtcmd_GetUnitWork(evtPtr, isFirstCall);
+    const int32_t ret = btlevtcmd_GetUnitWork(evtPtr, isFirstCall);
+    if (ret != 2)
+    {
+        return ret;
+    }
 
-    // Backup the previous args, as they will need to be restored after `btlevtcmd_GetUnitId` runs
-    int32_t *args = evtPtr->currentCommandArguments;
-    int32_t arg1 = args[0];
-    int32_t arg2 = args[1];
+    // Recreate the code from `btlevtcmd_GetUnitId`, in which `LW(3)` needs to be set to `-1` if Blooper's body no longer exists
+    const int32_t scriptUnitId = evtGetValue(evtPtr, LW(3));
+    const int32_t battleUnitId = BattleTransID(evtPtr, scriptUnitId);
+    const BattleWorkUnit *actorPtr = getActorBattlePtr(static_cast<uint32_t>(battleUnitId));
 
-    // Set up the args for `btlevtcmd_GetUnitId` and then call it
-    args[0] = LW(3);
-    args[1] = LW(3);
-    DCStoreRange(&args[0], sizeof(int32_t) * 2); // Just to be safe
-    btlevtcmd_GetUnitId(evtPtr, isFirstCall);
-
-    // Restore the previous args
-    args[0] = arg1;
-    args[1] = arg2;
-    DCStoreRange(&args[0], sizeof(int32_t) * 2); // Just to be safe
+    if (!actorPtr || (actorPtr->unit_flags & (1 << 31))) // Broken flag
+    {
+        // Assume that Blooper's body no longer exists
+        evtSetValue(evtPtr, LW(3), -1);
+    }
 
     return 2;
 };
@@ -424,24 +425,24 @@ bool applyRelPatches(OSModuleInfo *module, void *bss)
         {
             // Blooper crash fix
 
-            // The game will crash if the left tentacle is defeated at roughly the same time as the body. The proper way to
-            // check for this is to do a `btlevtcmd_GetUnitId` call after specific `btlevtcmd_GetUnitWork` calls in the scripts
-            // `gesso_arm_dead_event` and the `damage_event` script in `unit_boss_gesso_left_arm.c`.)
+            // The game will crash if Blooper's left tentacle is defeated at roughly the same time as the body. The proper way
+            // to check for this is to check if the body still exists after specific `btlevtcmd_GetUnitWork` calls in the
+            // scripts `gesso_arm_dead_event` and the `damage_event` script in `unit_boss_gesso_left_arm.c`, and if not then set
+            // `LW(3) to `-1`, as this prevents those scripts from trying to use a pointer to the body.)
             int32_t *scriptAddress;
 
             // Replace the `btlevtcmd_GetUnitId` call in `gesso_arm_dead_event` that comes just after the `WAIT_FRM(80)` with a
-            // call to `blooper_btlevtcmd_GetUnitWork`, which does the `btlevtcmd_GetUnitWork` call and then the
-            // `btlevtcmd_GetUnitId` call afterwards
+            // call to `blooperCrashFix`, which does the `btlevtcmd_GetUnitWork` call and then sets `LW(3) to `-1` if the body
+            // no longer exists
             scriptAddress = const_cast<int32_t *>(&tik_gesso_arm_dead_event[tik_gesso_arm_dead_event_Replacement_Index]);
-            applyAssemblyPatch(scriptAddress, reinterpret_cast<uint32_t>(blooper_btlevtcmd_GetUnitWork));
+            applyAssemblyPatch(scriptAddress, reinterpret_cast<uint32_t>(blooperCrashFix));
 
             // Replace the `btlevtcmd_GetUnitId` call in the `damage_event` script in `unit_boss_gesso_left_arm.c` with a call
-            // to `blooper_btlevtcmd_GetUnitWork`, which does the `btlevtcmd_GetUnitWork` call and then the
-            // `btlevtcmd_GetUnitId` call afterwards
+            // to `blooperCrashFix` like above
             scriptAddress =
                 const_cast<int32_t *>(&tik_unit_boss_gesso_left_arm_damage_event[tik_Left_Damage_Event_Replacement_Index]);
 
-            applyAssemblyPatch(scriptAddress, reinterpret_cast<uint32_t>(blooper_btlevtcmd_GetUnitWork));
+            applyAssemblyPatch(scriptAddress, reinterpret_cast<uint32_t>(blooperCrashFix));
             break;
         }
         default:
