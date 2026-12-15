@@ -7,12 +7,12 @@ extern "C"
 {
     // DCEnable
     // DCInvalidateRange
-    void DCFlushRange(void *startAddr, uint32_t nBytes);
-    void DCStoreRange(void *startAddr, uint32_t nBytes);
-    void DCFlushRangeNoSync(void *startAddr, uint32_t nBytes);
+    void DCFlushRange(const void *startAddr, uint32_t nBytes);
+    void DCStoreRange(const void *startAddr, uint32_t nBytes);
+    void DCFlushRangeNoSync(const void *startAddr, uint32_t nBytes);
     // DCStoreRangeNoSync
     // DCZeroRange
-    void ICInvalidateRange(void *startAddr, uint32_t nBytes);
+    void ICInvalidateRange(const void *startAddr, uint32_t nBytes);
     // ICFlashInvalidate
     // ICEnable
     // __LCEnable
