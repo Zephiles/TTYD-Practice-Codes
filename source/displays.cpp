@@ -2448,10 +2448,6 @@ HitEntry *checkForVecHits(HitCheckQuery *pQuery, PFN_HitFilterFunction filterFun
     currentEntry->copyPosToEndPos(endPos);
     currentEntry->setHit(hit);
 
-    // Failsafe: Make sure the bytes get written to memory to avoid possible cache issues. They won't need to be used right
-    // away, so the `NoSync` function can be used to have less of a performance impact.
-    DCFlushRangeNoSync(currentEntry, sizeof(HitCheckResult));
-
     return ret;
 }
 
@@ -2478,16 +2474,23 @@ void handleHitCheckVisualization()
 
     // Make sure there is at least one hit/miss to draw
     const HitCheckVisualizationDisplay *hitCheckVisualizationPtr = displaysPtr->getHitCheckVisualizationDisplayPtr();
-    if (hitCheckVisualizationPtr->getEntryCount() == 0)
+    const uint32_t entryCount = hitCheckVisualizationPtr->getEntryCount();
+
+    if (entryCount == 0)
     {
         return;
     }
 
     // Make sure the buffer for the entries is set
-    if (!hitCheckVisualizationPtr->getBufferPtr())
+    const HitCheckResult *bufferPtr = hitCheckVisualizationPtr->getBufferPtr();
+    if (!bufferPtr)
     {
         return;
     }
+
+    // Failsafe: Make sure the bytes for all of the used slots get written to memory to avoid possible cache issues. They won't
+    // need to be used right away, so the `NoSync` function can be used to have less of a performance impact.
+    DCFlushRangeNoSync(bufferPtr, entryCount * sizeof(HitCheckResult));
 
     // Specific dispEntry usage
     dispEntry(CameraId::k3d,
