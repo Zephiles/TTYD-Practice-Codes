@@ -2445,6 +2445,10 @@ HitEntry *checkForVecHits(HitCheckQuery *pQuery, PFN_HitFilterFunction filterFun
     currentEntry->copyPosToEndPos(endPos);
     currentEntry->setHit(hit);
 
+    // Failsafe: Make sure the bytes get written to memory to avoid possible cache issues. They won't need to be used right
+    // away, so the `NoSync` function can be used to have less of a performance impact.
+    DCFlushRangeNoSync(currentEntry, sizeof(HitCheckResult));
+
     return ret;
 }
 
