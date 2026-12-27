@@ -311,7 +311,7 @@ static EVT_DEFINE_USER_FUNC(franklyTutorialsUnequipBadges)
     // Clear all of Mario's and the partner's currently-equipped badges
     constexpr uint32_t equippedBadgesSize = sizeof(BattleWorkUnit::badges_equipped);
     BadgesEquipped *equippedBadgesPtr;
-    bool clearedCache = false;
+    bool clearCache = false;
 
     BattleWorkUnit *marioBattlePtr = getMarioBattlePtr();
     if (marioBattlePtr)
@@ -319,7 +319,7 @@ static EVT_DEFINE_USER_FUNC(franklyTutorialsUnequipBadges)
         equippedBadgesPtr = &marioBattlePtr->badges_equipped;
         clearMemory(equippedBadgesPtr, equippedBadgesSize);
         DCFlushRangeNoSync(equippedBadgesPtr, equippedBadgesSize);
-        clearedCache = true;
+        clearCache = true;
     }
 
     BattleWorkUnit *partnerBattlePtr = getPartnerBattlePtr();
@@ -328,10 +328,10 @@ static EVT_DEFINE_USER_FUNC(franklyTutorialsUnequipBadges)
         equippedBadgesPtr = &partnerBattlePtr->badges_equipped;
         clearMemory(equippedBadgesPtr, equippedBadgesSize);
         DCFlushRangeNoSync(equippedBadgesPtr, equippedBadgesSize);
-        clearedCache = true;
+        clearCache = true;
     }
 
-    if (clearedCache)
+    if (clearCache)
     {
         // Manually call `sc` to get `sync` to run since `DCFlushRangeNoSync` was used
         PPCSync();
@@ -545,7 +545,7 @@ bool performPreBattleActions()
     recheckJumpAndHammerLevels();
 
     PouchData *pouchPtr = pouchGetPtr();
-    bool clearedCache = false;
+    bool clearCache = false;
     Mod *modPtr = gMod;
 
     // Clear the cache for Mario's stats if they were changed manually
@@ -555,7 +555,7 @@ bool performPreBattleActions()
 
         constexpr uint32_t size = offsetof(PouchData, starPoints) - offsetof(PouchData, currentHp) + sizeof(int16_t);
         DCFlushRangeNoSync(&pouchPtr->currentHp, size);
-        clearedCache = true;
+        clearCache = true;
     }
 
     // Clear the cache for the partners' stats if they were changed manually
@@ -563,10 +563,10 @@ bool performPreBattleActions()
     {
         modPtr->clearFlag(ModFlag::MOD_FLAG_CLEAR_PARTNER_STATS);
         DCFlushRangeNoSync(pouchPtr->partyData, sizeof(PouchData::partyData));
-        clearedCache = true;
+        clearCache = true;
     }
 
-    if (clearedCache)
+    if (clearCache)
     {
         // Manually call `sc` to get `sync` to run since `DCFlushRangeNoSync` was used
         PPCSync();
