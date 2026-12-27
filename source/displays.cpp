@@ -2488,9 +2488,8 @@ void handleHitCheckVisualization()
         return;
     }
 
-    // Failsafe: Make sure the bytes for all of the used slots get written to memory to avoid possible cache issues. They won't
-    // need to be used right away, so the `NoSync` function can be used to have less of a performance impact.
-    DCFlushRangeNoSync(bufferPtr, entryCount * sizeof(HitCheckResult));
+    // Make sure the bytes for all of the used slots get written to memory to avoid possible cache issues
+    DCFlushRange(bufferPtr, entryCount * sizeof(HitCheckResult));
 
     // Specific dispEntry usage
     dispEntry(CameraId::k3d,

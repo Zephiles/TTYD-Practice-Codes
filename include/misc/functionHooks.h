@@ -25,6 +25,8 @@ extern int32_t (*g_marioKeyOn_trampoline)();
 extern bool (*g_OSLink_trampoline)(OSModuleInfo *module, void *bss);
 extern bool (*g_battle_init_trampoline)();
 extern void (*g_BattlePadManager_trampoline)();
+extern void (*g__EquipItem_trampoline)(BattleWorkUnit *battleUnitPtr, uint32_t unkBits, ItemId item);
+extern void (*g_battle_exit_trampoline)();
 // extern bool (*g_pouchRemoveItemIndex_trampoline)(ItemId item, uint32_t index);
 // extern void (*g_DEMOPadRead_trampoline)();
 // extern void (*g_viPostCallback_trampoline)(uint32_t retraceCount);

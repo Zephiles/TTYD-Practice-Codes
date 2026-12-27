@@ -5,7 +5,7 @@
 
 extern "C"
 {
-    // battle_exit
+    void battle_exit();
     bool battle_init();
     // seq_battleMain
     // seq_battleExit
