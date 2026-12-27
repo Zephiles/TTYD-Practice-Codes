@@ -3,6 +3,8 @@
 
 #include "gc/OSModule.h"
 #include "ttyd/npcdrv.h"
+#include "ttyd/battle_unit.h"
+#include "ttyd/item_data.h"
 
 #include <cstdint>
 
@@ -13,6 +15,8 @@ bool applyRelPatches(OSModuleInfo *module, void *bss);
 bool performPreBattleActions();
 void performBattleChecks();
 NpcEntry *fbatHitCheck_Work(uint32_t flags, void *unk);
+void battleEquipItem_Work(BattleWorkUnit *battleUnitPtr, uint32_t unkBits, ItemId item);
+void performPostBattleActions();
 void psndSFXOff_Work(int32_t flags);
 bool sndRemoveEmitter_Work(void *em);
 bool marioChkJump_Work();

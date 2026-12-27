@@ -11,12 +11,15 @@
 #include "gc/types.h"
 #include "gc/pad.h"
 #include "gc/OSCache.h"
+#include "gc/PPCArch.h"
 #include "misc/utils.h"
 #include "misc/functionHooks.h"
 #include "ttyd/rel/bom.h"
 #include "ttyd/rel/las.h"
 #include "ttyd/rel/mri.h"
 #include "ttyd/rel/tik.h"
+#include "ttyd/rel/gor.h"
+#include "ttyd/item_data.h"
 #include "ttyd/mario_pouch.h"
 #include "ttyd/memory.h"
 #include "ttyd/party.h"
@@ -33,6 +36,7 @@
 #include "ttyd/evtmgr.h"
 #include "ttyd/evtmgr_cmd.h"
 #include "ttyd/battle_sub.h"
+#include "ttyd/battle_unit.h"
 #include "menus/cheatsMenu.h"
 #include "menus/warpsMenu.h"
 #include "menus/battlesMenu.h"
@@ -288,6 +292,49 @@ int32_t fixMarioKeyOn()
     return g_marioKeyOn_trampoline();
 }
 
+static EVT_DEFINE_USER_FUNC(franklyTutorialsUnequipBadges)
+{
+    // The args should already be set up for `btlevtcmd_GetUnitId`
+    const int32_t ret = btlevtcmd_GetUnitId(evtPtr, isFirstCall);
+    if (ret != 2)
+    {
+        return ret;
+    }
+
+    gMod->setFlag(ModFlag::MOD_FLAG_IN_FRANKLY_TUTORIAL);
+
+    // Clear all of Mario's and the partner's currently-equipped badges
+    constexpr uint32_t equippedBadgesSize = sizeof(BattleWorkUnit::badges_equipped);
+    BadgesEquipped *equippedBadgesPtr;
+    bool clearedCache = false;
+
+    BattleWorkUnit *marioBattlePtr = getMarioBattlePtr();
+    if (marioBattlePtr)
+    {
+        equippedBadgesPtr = &marioBattlePtr->badges_equipped;
+        clearMemory(equippedBadgesPtr, equippedBadgesSize);
+        DCFlushRangeNoSync(equippedBadgesPtr, equippedBadgesSize);
+        clearedCache = true;
+    }
+
+    BattleWorkUnit *partnerBattlePtr = getPartnerBattlePtr();
+    if (partnerBattlePtr)
+    {
+        equippedBadgesPtr = &partnerBattlePtr->badges_equipped;
+        clearMemory(equippedBadgesPtr, equippedBadgesSize);
+        DCFlushRangeNoSync(equippedBadgesPtr, equippedBadgesSize);
+        clearedCache = true;
+    }
+
+    if (clearedCache)
+    {
+        // Manually call `sc` to get `sync` to run since `DCFlushRangeNoSync` was used
+        PPCSync();
+    }
+
+    return 2;
+}
+
 static EVT_DEFINE_USER_FUNC(blooperCrashFix)
 {
     // The args should already be set up for `btlevtcmd_GetUnitWork`
@@ -326,6 +373,10 @@ bool applyRelPatches(OSModuleInfo *module, void *bss)
     // bom
     constexpr uint32_t bom_01_minnnanokoe_evt_WaitMS_Index = 0x674 / sizeof(int32_t);
 
+    // gor
+    constexpr uint32_t gor_init_event_unit_lecture_christine_Replacement_Index = 0xF4 / sizeof(int32_t);
+    constexpr uint32_t gor_init_event_unit_lecture_frankli_sac_Replacement_Index = 0x5C / sizeof(int32_t);
+
     // las
     constexpr uint32_t las_last_evt_3_2_Loop_Index = 0x224 / sizeof(int32_t);
     constexpr uint32_t las_last_evt_3_2_WaitMS_Index = 0x2D4 / sizeof(int32_t);
@@ -340,6 +391,10 @@ bool applyRelPatches(OSModuleInfo *module, void *bss)
     // bom
     constexpr uint32_t bom_01_minnnanokoe_evt_WaitMS_Index = 0x634 / sizeof(int32_t);
 
+    // gor
+    constexpr uint32_t gor_init_event_unit_lecture_christine_Replacement_Index = 0xF4 / sizeof(int32_t);
+    constexpr uint32_t gor_init_event_unit_lecture_frankli_sac_Replacement_Index = 0x5C / sizeof(int32_t);
+
     // las
     constexpr uint32_t las_last_evt_3_2_Loop_Index = 0x218 / sizeof(int32_t);
     constexpr uint32_t las_last_evt_3_2_WaitMS_Index = 0x294 / sizeof(int32_t);
@@ -353,6 +408,10 @@ bool applyRelPatches(OSModuleInfo *module, void *bss)
 #elif defined TTYD_EU
     // bom
     constexpr uint32_t bom_01_minnnanokoe_evt_WaitMS_Index = 0x634 / sizeof(int32_t);
+
+    // gor
+    constexpr uint32_t gor_init_event_unit_lecture_christine_Replacement_Index = 0xF4 / sizeof(int32_t);
+    constexpr uint32_t gor_init_event_unit_lecture_frankli_sac_Replacement_Index = 0x5C / sizeof(int32_t);
 
     // las
     constexpr uint32_t las_last_evt_3_2_Loop_Index = 0x224 / sizeof(int32_t);
@@ -376,6 +435,27 @@ bool applyRelPatches(OSModuleInfo *module, void *bss)
             // Use applyAssemblyPatch to apply the change and clear the cache, all in a single function call
             int32_t *scriptAddress = const_cast<int32_t *>(&bom_01_minnnanokoe_evt[bom_01_minnnanokoe_evt_WaitMS_Index]);
             applyAssemblyPatch(scriptAddress, 400);
+            break;
+        }
+        case RelId::GOR:
+        {
+            // Frankly tutorials
+            int32_t *scriptAddress;
+
+            // Replace the `btlevtcmd_GetUnitId` call in `init_event` script in `unit_lecture_christine.c` with a call to
+            // `franklyTutorialsUnequipBadges`, which does the `btlevtcmd_GetUnitWork` call and then handles clearing any
+            // currently-equipped badges and prevents more from being equipped
+            scriptAddress = const_cast<int32_t *>(
+                &gor_init_event_unit_lecture_christine[gor_init_event_unit_lecture_christine_Replacement_Index]);
+
+            applyAssemblyPatch(scriptAddress, reinterpret_cast<uint32_t>(franklyTutorialsUnequipBadges));
+
+            // Replace the `btlevtcmd_GetUnitId` call in the `init_event` script in `unit_lecture_frankli_sac.c` with a call to
+            // `franklyTutorialsUnequipBadges` like above
+            scriptAddress = const_cast<int32_t *>(
+                &gor_init_event_unit_lecture_frankli_sac[gor_init_event_unit_lecture_frankli_sac_Replacement_Index]);
+
+            applyAssemblyPatch(scriptAddress, reinterpret_cast<uint32_t>(franklyTutorialsUnequipBadges));
             break;
         }
         case RelId::LAS:
@@ -460,6 +540,7 @@ bool performPreBattleActions()
     recheckJumpAndHammerLevels();
 
     PouchData *pouchPtr = pouchGetPtr();
+    bool clearedCache = false;
     Mod *modPtr = gMod;
 
     // Clear the cache for Mario's stats if they were changed manually
@@ -468,51 +549,32 @@ bool performPreBattleActions()
         modPtr->clearFlag(ModFlag::MOD_FLAG_CLEAR_MARIO_STATS);
 
         constexpr uint32_t size = offsetof(PouchData, starPoints) - offsetof(PouchData, currentHp) + sizeof(int16_t);
-        DCFlushRange(&pouchPtr->currentHp, size);
+        DCFlushRangeNoSync(&pouchPtr->currentHp, size);
+        clearedCache = true;
     }
 
     // Clear the cache for the partners' stats if they were changed manually
     if (modPtr->flagIsSet(ModFlag::MOD_FLAG_CLEAR_PARTNER_STATS))
     {
         modPtr->clearFlag(ModFlag::MOD_FLAG_CLEAR_PARTNER_STATS);
-        DCFlushRange(pouchPtr->partyData, sizeof(PouchData::partyData));
+        DCFlushRangeNoSync(pouchPtr->partyData, sizeof(PouchData::partyData));
+        clearedCache = true;
+    }
+
+    if (clearedCache)
+    {
+        // Manually call `sc` to get `sync` to run since `DCFlushRangeNoSync` was used
+        PPCSync();
     }
 
     // Call the original function
     return g_battle_init_trampoline();
 }
 
-void unequipJumpmanHammermanActionCommandsTutorial()
-{
-    if (!compareStringToNextMap("gor_02"))
-    {
-        return;
-    }
-
-    // Check if the tutorial version of Goombella is in the battle
-    BattleWorkUnit *actorPtr = getActorBattlePtr(2);
-    if (!actorPtr || (actorPtr->current_kind != BattleUnitType::kUnitTutorialGoombella))
-    {
-        return;
-    }
-
-    // Clear the values for Jumpman and Hammerman
-    BattleWorkUnit *marioBattlePtr = getMarioBattlePtr();
-    if (marioBattlePtr)
-    {
-        BadgesEquipped *equippedBadgesPtr = &marioBattlePtr->badges_equipped;
-        equippedBadgesPtr->jumpman = 0;
-        equippedBadgesPtr->hammerman = 0;
-    }
-}
-
 void performBattleChecks()
 {
     // Handle the Auto Action Commands cheat
     handleAutoActionCommands();
-
-    // Prevent Jumpman and Hammerman from being equipped when in the Action Commands tutorial, as this leads to a softlock
-    unequipJumpmanHammermanActionCommandsTutorial();
 
     // Prevent all buttons from being pressed when either the menu is open or the memory editor is open, except for R and X
     if (gMenu || memoryEditorIsOpen())
@@ -526,6 +588,35 @@ void performBattleChecks()
 
     // Call the original function
     return g_BattlePadManager_trampoline();
+}
+
+void battleEquipItem_Work(BattleWorkUnit *battleUnitPtr, uint32_t unkBits, ItemId item)
+{
+    // If the player is currently in one of Frankly's tutorials, then do not allow Mario and the partner to equip various badges
+    // that cause issues, such as `Jumpman`, `Hammerman`, and `Zap Tap`
+    if (gMod->flagIsSet(ModFlag::MOD_FLAG_IN_FRANKLY_TUTORIAL))
+    {
+        // Make sure the current flag is for either Mario or the partner
+        constexpr uint32_t marioFlag = 1;
+        constexpr uint32_t partnerFlag = 2;
+
+        if (unkBits & ((1 << marioFlag) | (1 << partnerFlag)))
+        {
+            return;
+        }
+    }
+
+    // Call the original function
+    return g__EquipItem_trampoline(battleUnitPtr, unkBits, item);
+}
+
+void performPostBattleActions()
+{
+    // Call the original function immediately
+    g_battle_exit_trampoline();
+
+    // Clear the flag used to indicate that the player is currently in one of Frankly's tutorials
+    gMod->clearFlag(ModFlag::MOD_FLAG_IN_FRANKLY_TUTORIAL);
 }
 
 NpcEntry *fbatHitCheck_Work(uint32_t flags, void *unk)

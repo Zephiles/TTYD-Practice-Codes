@@ -38,7 +38,7 @@
         ((flagsPtr)[(flag) / bitsPerWord] ^= (1UL << ((flag) % bitsPerWord))); \
     } while (0)
 
-#define VERSION_STRING "v4.4.1-dev4"
+#define VERSION_STRING "v4.4.1-dev5"
 
 // Order in which things are drawn; drawn from lowest to highest
 
@@ -88,6 +88,7 @@ enum ModFlag
     MOD_FLAG_CHANGING_BUTTON_COMBO,
     MOD_FLAG_PERFORMING_ARBITRARY_MEMORY_WRITE,
     MOD_FLAG_CHANGE_EVT_ID_VARIABLE,
+    MOD_FLAG_IN_FRANKLY_TUTORIAL,
     MOD_FLAG_SYSTEM_LEVEL,
     MOD_FLAG_CLEAR_MARIO_STATS,
     MOD_FLAG_CLEAR_PARTNER_STATS,

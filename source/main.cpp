@@ -29,6 +29,7 @@
 #include "ttyd/mario.h"
 #include "ttyd/seq_battle.h"
 #include "ttyd/battle_pad.h"
+#include "ttyd/battle.h"
 #include "ttyd/mario_pouch.h"
 #include "ttyd/npcdrv.h"
 #include "ttyd/mobjdrv.h"
@@ -101,6 +102,12 @@ void init()
 
     // For handling various checks during a battle
     g_BattlePadManager_trampoline = hookFunctionArena(BattlePadManager, performBattleChecks);
+
+    // For handling various things when badges are being equipped in battle
+    g__EquipItem_trampoline = hookFunctionArena(_EquipItem, battleEquipItem_Work);
+
+    // For performing various actions immediately after a battle ends
+    g_battle_exit_trampoline = hookFunctionArena(battle_exit, performPostBattleActions);
 
     // For handling the Infinite Item Usage cheat
     g_pouchRemoveItemIndex_trampoline = hookFunctionArena(pouchRemoveItemIndex, infiniteItemUsage);
