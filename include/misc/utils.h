@@ -444,21 +444,15 @@ template<typename Ptr>
 INLINE_FUNC uint32_t ptrIsValid(Ptr ptr)
 {
     // If `ptr` is const and/or volatile, then calling `ptrIsValid` with `ptr` casted to `void *` will not work, so it should be
-    // either casted to or moved into a temporary `uintptr_t` variable to remove the const and/or volatile
-    uintptr_t tempPtr;
-
+    // casted to `uintptr_t` via a C style cast to remove the const and/or volatile
     if constexpr (std::is_pointer_v<std::decay_t<Ptr>>)
     {
-        // `ptr` may be a pointer to a const and/or volatile variable, so cast to remove the const and/or volatile
-        tempPtr = reinterpret_cast<uintptr_t>(ptr);
+        return ptrIsValid(reinterpret_cast<void *>((uintptr_t)ptr));
     }
     else
     {
-        // Move `ptr` into a temporary `uintptr_t` variable to make sure its not const and/or volatile
-        tempPtr = ptr;
+        return ptrIsValid(reinterpret_cast<void *>(ptr));
     }
-
-    return ptrIsValid(reinterpret_cast<void *>(tempPtr));
 }
 
 /**
@@ -482,8 +476,11 @@ void *clearMemory(void *ptr, uint32_t size);
  * @overload
  */
 template<typename Ptr>
-Ptr clearMemory(Ptr ptr, uint32_t size)
+INLINE_FUNC Ptr clearMemory(Ptr ptr, uint32_t size)
 {
+    // Make sure `Ptr` is a pointer and the data it's pointing to is not const
+    static_assert(std::is_pointer_v<Ptr> && !std::is_const_v<std::remove_pointer_t<Ptr>>);
+
     return reinterpret_cast<Ptr>(clearMemory(reinterpret_cast<void *>(ptr), size));
 }
 
@@ -507,21 +504,15 @@ template<typename Ptr>
 INLINE_FUNC void clear_DC_IC_Cache(Ptr ptr, uint32_t size)
 {
     // If `ptr` is const and/or volatile, then calling `clear_DC_IC_Cache` with `ptr` casted to `void *` will not work, so it
-    // should be either casted to or moved into a temporary `uintptr_t` variable to remove the const and/or volatile
-    uintptr_t tempPtr;
-
+    // should be casted to `uintptr_t` via a C style cast to remove the const and/or volatile
     if constexpr (std::is_pointer_v<std::decay_t<Ptr>>)
     {
-        // `ptr` may be a pointer to a const and/or volatile variable, so cast to remove the const and/or volatile
-        tempPtr = reinterpret_cast<uintptr_t>(ptr);
+        return clear_DC_IC_Cache(reinterpret_cast<void *>((uintptr_t)ptr), size);
     }
     else
     {
-        // Move `ptr` into a temporary `uintptr_t` variable to make sure its not const and/or volatile
-        tempPtr = ptr;
+        return clear_DC_IC_Cache(reinterpret_cast<void *>(ptr), size);
     }
-
-    return clear_DC_IC_Cache(reinterpret_cast<void *>(tempPtr), size);
 }
 
 #endif

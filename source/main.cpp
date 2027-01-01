@@ -198,7 +198,7 @@ uint32_t initAfterHeapsCreated()
 {
 #ifdef TTYD_JP
     // The code for hooking OSCreateHeap only needs to run at boot, so it can be unhooked
-    // unhookFunctionArena(g_OSCreateHeap_trampoline);
+    // g_OSCreateHeap_trampoline = unhookFunction(g_OSCreateHeap_trampoline);
 #endif
 
     // Load the custom settings from the settings file if it exists

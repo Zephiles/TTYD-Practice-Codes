@@ -1,3 +1,5 @@
+#if 0
+
 #ifndef JPBATTLEHEAP_H
 #define JPBATTLEHEAP_H
 
@@ -14,4 +16,6 @@ void battleHeapVarsInit();
 extern OSHeapHandle (*g_OSCreateHeap_trampoline)(void *start, void *end);
 
 #endif
+#endif
+
 #endif
