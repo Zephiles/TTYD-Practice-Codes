@@ -140,7 +140,7 @@ class OptionSelector
 
         // Make sure the type of `selectOptionFunc` is either `OptionSelectorSelectOptionFunc` or
         // `OptionSelectorSelectOptionFuncNoUser`
-        if constexpr (std::is_same<SelectOptionFunc, OptionSelectorSelectOptionFuncNoUser>::value)
+        if constexpr (std::is_same_v<SelectOptionFunc, OptionSelectorSelectOptionFuncNoUser>)
         {
             tempSelectOptionFunc = reinterpret_cast<OptionSelectorSelectOptionFunc>(selectOptionFunc);
         }
@@ -151,7 +151,7 @@ class OptionSelector
         }
 
         // Make sure the type of `cancelFunc` is either `OptionSelectorCancelFunc` or `OptionSelectorCancelFuncNoUser`
-        if constexpr (std::is_same<CancelFunc, OptionSelectorCancelFuncNoUser>::value)
+        if constexpr (std::is_same_v<CancelFunc, OptionSelectorCancelFuncNoUser>)
         {
             tempCancelFunc = reinterpret_cast<OptionSelectorCancelFunc>(cancelFunc);
         }
