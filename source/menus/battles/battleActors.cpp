@@ -3,7 +3,7 @@
 
 #include <cstdint>
 
-const char *gBattleActors[TOTAL_BATTLE_UNIT_TYPES] = {
+const char *const gBattleActors[TOTAL_BATTLE_UNIT_TYPES] = {
     "Goomba",
     "Paragoomba",
     "Spiky Goomba",

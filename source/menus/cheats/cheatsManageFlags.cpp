@@ -17,12 +17,12 @@ static void draw(CameraId cameraId, void *user);
 static void variablesControls(Menu *menuPtr, MenuButtonInput button);
 static void flagsControls(Menu *menuPtr, MenuButtonInput button);
 
-static const char *gGlobalWordsOptions[] = {
+static const char *const gGlobalWordsOptions[] = {
     "Change Value",
     "Set New Value", // The code assumes that Set New Value will be the last option
 };
 
-static const char *gGlobalFlagsOptions[] = {
+static const char *const gGlobalFlagsOptions[] = {
     "Toggle Value", // The code assumes that Toggle Value will be the last option
 };
 
@@ -65,7 +65,7 @@ static void selectedOptionSetFlags(Menu *menuPtr)
     cheatsMenuPtr->setFlagVariableToSet(0);
     cheatsMenuPtr->setFlagVariableValue(0);
 
-    constexpr uint32_t totalOptions = (sizeof(gGlobalFlagsOptions) / sizeof(const char *)) + 1;
+    constexpr uint32_t totalOptions = (sizeof(gGlobalFlagsOptions) / sizeof(const char *const)) + 1;
     enterNextMenu(&gFlagsFuncs, totalOptions);
 }
 
@@ -186,7 +186,7 @@ static void selectedOptionSetVariables(Menu *menuPtr)
     cheatsMenuPtr->setFlagVariableToSet(0);
     cheatsMenuPtr->setFlagVariableValue(0);
 
-    constexpr uint32_t totalOptions = (sizeof(gGlobalWordsOptions) / sizeof(const char *)) + 1;
+    constexpr uint32_t totalOptions = (sizeof(gGlobalWordsOptions) / sizeof(const char *const)) + 1;
     enterNextMenu(&gVariableFuncs, totalOptions);
 }
 
@@ -383,7 +383,7 @@ static void drawManageFlagsInfo()
     // Determine if working with variables or flags
     const CheatsMenu *cheatsMenuPtr = gCheatsMenu;
     const uint32_t selectedOption = cheatsMenuPtr->getCurrentIndex();
-    const char **linesPtr;
+    const char *const *linesPtr;
     bool changingWord;
 
     switch (selectedOption)

@@ -19,7 +19,7 @@ static void draw(CameraId cameraId, void *user);
 static void selectedOptionChangeValue(Menu *menuPtr);
 static void selectedOptionClearHeldItem(Menu *menuPtr);
 
-static const char *gStatsStrings[] = {
+static const char *const gStatsStrings[] = {
     "HP",
     "Max HP",
     "FP",
@@ -311,7 +311,7 @@ static void drawBattleActorStats(BattleWorkUnit *actorPtr)
 
     // Draw the option descriptions
     constexpr uint32_t totalStats = 4;
-    const char **statsStringsPtr = gStatsStrings;
+    const char *const *statsStringsPtr = gStatsStrings;
 
     for (uint32_t i = 0; i < totalStats; i++)
     {

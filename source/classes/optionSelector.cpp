@@ -7,7 +7,7 @@
 #include <cstdint>
 
 void OptionSelector::init(const char *helpText,
-                          const char **options,
+                          const char *const *options,
                           uint32_t totalOptions,
                           uint32_t totalColumns,
                           const Window *parentWindow,
@@ -17,7 +17,7 @@ void OptionSelector::init(const char *helpText,
 }
 
 void OptionSelector::init(const char *helpText,
-                          const char **options,
+                          const char *const *options,
                           uint32_t totalOptions,
                           uint32_t totalColumns,
                           const Window *parentWindow,
@@ -216,7 +216,7 @@ void OptionSelector::draw() const
     drawText(helpTextPtr, tempPosX, tempPosY, scale, getColorWhite(0xFF));
 
     // Get the initial position for the options
-    const char **optionsPtr = this->options;
+    const char *const *optionsPtr = this->options;
     windowPtr->getTextPosXY(optionsPtr[0], WindowAlignment::BOTTOM_LEFT, scale, &tempPosX, &tempPosY);
 
     const uint32_t totalOptions = this->totalOptions;

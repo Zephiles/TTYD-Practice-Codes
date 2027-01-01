@@ -23,7 +23,7 @@ static void selectedOptionChangeValue(Menu *menuPtr);
 static void selectedOptionToggleSpecialMoves(Menu *menuPtr);
 static void selectedOptionChangeMarioCharacter(Menu *menuPtr);
 
-static const char *gCannotChangeMarioCharacter =
+static const char *const gCannotChangeMarioCharacter =
     "To change characters, you must have a\nfile loaded and not be in a battle nor a\nscreen transition.";
 
 static const IconId gOptionsIcons[] = {

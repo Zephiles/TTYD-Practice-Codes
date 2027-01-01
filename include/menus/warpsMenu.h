@@ -198,10 +198,10 @@ class WarpsMenu
 };
 
 extern WarpsMenu *gWarpsMenu;
-extern const char *gWarpsMenuCannotWarpText;
+extern const char *const gWarpsMenuCannotWarpText;
 
 #ifdef TTYD_JP
-extern const char *gWarpsEventNames[WARPS_TOTAL_EVENT_NAMES];
+extern const char *const gWarpsEventNames[WARPS_TOTAL_EVENT_NAMES];
 #endif
 
 // warpsInit

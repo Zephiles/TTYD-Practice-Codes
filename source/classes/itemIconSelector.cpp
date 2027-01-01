@@ -10,7 +10,7 @@
 #include <cstdint>
 
 // Help text for the item icon selector window.
-static const char *gOptions = "Press A to confirm\nPress B to cancel";
+static const char *const gOptions = "Press A to confirm\nPress B to cancel";
 
 void ItemIconSelector::init(const Window *parentWindow, ItemId startingItem, ItemId endingItem)
 {

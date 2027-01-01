@@ -24,13 +24,15 @@ static void selectedOptionOverwriteState(Menu *menuPtr);
 static void selectedOptionRenameState(Menu *menuPtr);
 static void selectedOptionDeleteState(Menu *menuPtr);
 
-static const char *gCannotCreate =
+static const char *const gCannotCreate =
     "To create a custom state, you must have\na file loaded and not be in a battle nor a\nscreen transition.";
 
-static const char *gNoStates = "No custom states currently exist.";
-static const char *gLimitReached = "The maximum amount of custom states currently exist.";
-static const char *gSuccessfullyOverwriteState = "The custom state was successfully overwritten.";
-static const char *gNotEnoughStatesToSwapMove = "There needs to be at least two custom\nstates to be able to swap/move them.";
+static const char *const gNoStates = "No custom states currently exist.";
+static const char *const gLimitReached = "The maximum amount of custom states currently exist.";
+static const char *const gSuccessfullyOverwriteState = "The custom state was successfully overwritten.";
+
+static const char *const gNotEnoughStatesToSwapMove =
+    "There needs to be at least two custom\nstates to be able to swap/move them.";
 
 static const MenuOption gOptions[] {
     "Load State",

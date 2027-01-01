@@ -9,7 +9,7 @@
 #include <cstdint>
 
 // Help text for the position editor window.
-static const char *gHelpText =
+static const char *const gHelpText =
     "Press/Hold the D-Pad directions\nto adjust the position\n\nHold Y to hide this window\n\nPress A to confirm\n\nPress B to "
     "cancel";
 

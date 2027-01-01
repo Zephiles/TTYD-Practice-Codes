@@ -6,7 +6,7 @@
 
 #include <cstdint>
 
-const char *MarioCharacterSelector::gMarioCharactersStrings[TOTAL_MARIO_CHARACTERS] = {
+const char *const MarioCharacterSelector::gMarioCharactersStrings[TOTAL_MARIO_CHARACTERS] = {
     "Mario",
     "Bowser",
     "Peach",

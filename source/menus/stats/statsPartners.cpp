@@ -37,14 +37,14 @@ static const uint32_t gYoshiColors[] = {
     0xC6E1ECFF, // White
 };
 
-static const char *gStatsStrings[] = {
+static const char *const gStatsStrings[] = {
     "HP",
     "Max HP",
     "Rank",
     "Toggle",
 };
 
-static const char *gYoshiStatsStrings[] = {
+static const char *const gYoshiStatsStrings[] = {
     "Color",
     "Name",
 };
@@ -524,7 +524,7 @@ static void drawPartnerStats()
     uint32_t menuCurrentIndex = menuPtr->getCurrentIndex();
     uint32_t currentIndex = gStatsMenu->getCurrentIndex();
 
-    const char **statsStringsPtr = gStatsStrings;
+    const char *const *statsStringsPtr = gStatsStrings;
     uint32_t counter = 0;
     uint32_t color;
 
@@ -539,7 +539,7 @@ static void drawPartnerStats()
     const bool drawingYoshiStats = STATS_PARTNERS_DRAWING_YOSHI_STATS(menuCurrentIndex);
     if (drawingYoshiStats)
     {
-        const char **yoshiStatsStringsPtr = gYoshiStatsStrings;
+        const char *const *yoshiStatsStringsPtr = gYoshiStatsStrings;
         for (uint32_t i = 0; i < 2; i++, counter++)
         {
             color = getTextColor(anyFlagIsSet, currentIndex == counter);

@@ -20,9 +20,9 @@ static void selectedOptionSwapWatches(Menu *menuPtr);
 static void selectedOptionMoveWatch(Menu *menuPtr);
 static void selectedOptionDeleteWatch(Menu *menuPtr);
 
-static const char *gLimitReached = "The maximum amount of\nwatches has been reached.";
-static const char *gNoWatches = "There are currently no watches.";
-static const char *gNotEnoughWatchesToSwapMove = "There needs to be at least two watches\nto be able to swap/move them.";
+static const char *const gLimitReached = "The maximum amount of\nwatches has been reached.";
+static const char *const gNoWatches = "There are currently no watches.";
+static const char *const gNotEnoughWatchesToSwapMove = "There needs to be at least two watches\nto be able to swap/move them.";
 
 static const MenuOption gOptions[] {
     "Add Watch",

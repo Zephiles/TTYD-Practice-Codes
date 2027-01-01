@@ -11,7 +11,7 @@
 #include <cstdio>
 #include <cinttypes>
 
-const char *GlitzPitConditionSelector::gGlitzPitConditions[TOTAL_GLITZ_PIT_CONDITIONS_MAJOR_LEAGUE] = {
+const char *const GlitzPitConditionSelector::gGlitzPitConditions[TOTAL_GLITZ_PIT_CONDITIONS_MAJOR_LEAGUE] = {
     // The following conditions are used in both the Minor League and the Major League
     "Don't use your Jump",
     "Don't yse your Hammer",

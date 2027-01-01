@@ -65,7 +65,7 @@ class OptionSelector
      * that value.
      */
     void init(const char *helpText,
-              const char **options,
+              const char *const *options,
               uint32_t totalOptions,
               uint32_t totalColumns,
               const Window *parentWindow,
@@ -86,7 +86,7 @@ class OptionSelector
      * @overload
      */
     void init(const char *helpText,
-              const char **options,
+              const char *const *options,
               uint32_t totalOptions,
               uint32_t totalColumns,
               const Window *parentWindow,
@@ -207,7 +207,7 @@ class OptionSelector
     const char *helpText;
 
     // Options that will be drawn in the option selector's window.
-    const char **options;
+    const char *const *options;
 
     // Total width of the options, including padding and the space between each column.
     float totalWidth;

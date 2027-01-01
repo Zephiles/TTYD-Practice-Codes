@@ -801,7 +801,7 @@ void ValueEditor::init(const void *valuePtr,
     int32_t len = 0;
 
     /*
-    static const char *buttonStrings[] = {
+    static const char *const buttonStrings[] = {
         "Press D-Pad Up/Down to adjust the value\n",
         "Press D-Pad Left/Right to change digits\n",
         "Press Y to set the value to max\n",

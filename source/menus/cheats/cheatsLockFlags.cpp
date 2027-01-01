@@ -112,7 +112,7 @@ static void drawLockFlagsInfo()
 
             for (uint32_t i = 0; i < CHEATS_TOTAL_AREAS; i++)
             {
-                const char **currentArea = areaNames[i];
+                const char *const *currentArea = areaNames[i];
                 if (strcmp(areaLocked, currentArea[0]) == 0)
                 {
                     foundString = true;

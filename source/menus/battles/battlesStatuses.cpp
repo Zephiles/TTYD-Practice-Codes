@@ -47,7 +47,7 @@ static const IconId gOptionsIcons[] = {
     IconId::ICON_UNKNOWN_WHITE_LARGE_X,  // Defeated Flag
 };
 
-static const char *gOptions[] = {
+static const char *const gOptions[] = {
     "Sleep Turns Left",          "Immobilized Turns Left", "Dizzy Turns Left",
     "Poison Turns Left",         "Poison Damage Amount",   "Confused Turns Left",
     "Electrified Turns Left",    "Dodgy Turns Left",       "Burn Turns Left",
@@ -72,7 +72,7 @@ void battlesMenuStatusesInit(Menu *menuPtr)
 {
     (void)menuPtr;
 
-    constexpr uint32_t totalOptions = sizeof(gOptions) / sizeof(const char *);
+    constexpr uint32_t totalOptions = sizeof(gOptions) / sizeof(const char *const);
     enterNextMenu(&gFuncs, totalOptions, BATTLES_STATUSES_MAX_STATUSES_PER_PAGE);
 }
 
@@ -150,7 +150,7 @@ static void controls(Menu *menuPtr, MenuButtonInput button)
 
     // Make sure the current index is valid
     const uint32_t currentIndex = menuPtr->getCurrentIndex();
-    constexpr uint32_t totalOptions = sizeof(gOptions) / sizeof(const char *);
+    constexpr uint32_t totalOptions = sizeof(gOptions) / sizeof(const char *const);
 
     if (currentIndex >= totalOptions)
     {
@@ -300,7 +300,7 @@ static void drawBattleActorStatuses(BattleWorkUnit *actorPtr)
     const uint32_t endingIndex = startingIndex + BATTLES_STATUSES_MAX_STATUSES_PER_PAGE;
 
     const IconId *optionsIconsPtr = gOptionsIcons;
-    constexpr uint32_t totalOptions = sizeof(gOptions) / sizeof(const char *);
+    constexpr uint32_t totalOptions = sizeof(gOptions) / sizeof(const char *const);
 
     // Draw the icons
     uint32_t counter = 0;
@@ -356,7 +356,7 @@ static void drawBattleActorStatuses(BattleWorkUnit *actorPtr)
     posY = valuesPosYBase;
 
     // Draw the text
-    const char **optionsPtr = gOptions;
+    const char *const *optionsPtr = gOptions;
 
     for (uint32_t i = startingIndex; i < endingIndex; i++)
     {

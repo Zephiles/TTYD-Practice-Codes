@@ -151,7 +151,7 @@ static void drawClearAreaFlagsInfo()
     const auto areaNames = gCheatsAreaNames;
     const uint32_t selectedArea = gCheats->getClearAreaFlagsCheat()->getSelectedArea();
 
-    const char **currentArea = areaNames[selectedArea];
+    const char *const *currentArea = areaNames[selectedArea];
     snprintf(buf, bufSize, "Current Area: %s", currentArea[0]);
 
     // Get the text position for the top-left of the window two lines under the main text

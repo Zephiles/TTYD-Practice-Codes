@@ -12,12 +12,12 @@
 #include <cinttypes>
 
 // Help text for the name editor window.
-static const char *gHelpText =
+static const char *const gHelpText =
     "Press Start to set the new text\nPress A to select a character\nPress B to undo/cancel\nPress Y to move backward one "
     "character\nPress X to move forward one character\nPress Z to cancel immediately";
 
 // Characters that can be used to create the new name.
-static const char *gNameEditorCharacterOptions = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890/. ";
+static const char *const gNameEditorCharacterOptions = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890/. ";
 
 void NameEditor::init(const Window *parentWindow,
                       const char *initialText,

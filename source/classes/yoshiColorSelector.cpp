@@ -5,7 +5,7 @@
 
 #include <cstdint>
 
-const char *YoshiColorSelector::gYoshiColorsStrings[TOTAL_YOSHI_COLORS] = {
+const char *const YoshiColorSelector::gYoshiColorsStrings[TOTAL_YOSHI_COLORS] = {
     "Green",
     "Red",
     "Blue",

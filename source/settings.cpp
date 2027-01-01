@@ -17,14 +17,14 @@
 #include <cstdint>
 #include <cstring>
 
-static const char *gSettingsFileName = "Practice_Codes_Data";
+static const char *const gSettingsFileName = "Practice_Codes_Data";
 
 #ifdef TTYD_US
-static const char *gSettingsDescription = "Settings (US)";
+static const char *const gSettingsDescription = "Settings (US)";
 #elif defined TTYD_JP
-static const char *gSettingsDescription = "Settings (JP)";
+static const char *const gSettingsDescription = "Settings (JP)";
 #elif defined TTYD_EU
-static const char *gSettingsDescription = "Settings (EU)";
+static const char *const gSettingsDescription = "Settings (EU)";
 #endif
 
 void MiscSettingsData::getData(uint32_t version, uint32_t totalFlags) const

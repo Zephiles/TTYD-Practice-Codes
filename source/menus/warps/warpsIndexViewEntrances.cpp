@@ -209,7 +209,7 @@ static void draw(CameraId cameraId, void *user)
 
     const uint32_t startingIndex = WARPS_INDEX_MAX_ENTRANCES_MULTIPLE_PAGES * currentPage;
     const uint32_t endingIndex = startingIndex + WARPS_INDEX_MAX_ENTRANCES_MULTIPLE_PAGES;
-    const char **entranceListPtr = warpByIndexPtr->getEntranceListPtr();
+    const char *const *entranceListPtr = warpByIndexPtr->getEntranceListPtr();
 
     for (uint32_t i = startingIndex; i < endingIndex; i++)
     {
