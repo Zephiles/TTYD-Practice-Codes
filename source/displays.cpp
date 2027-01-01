@@ -1192,7 +1192,7 @@ static void drawButtonInputs(CameraId cameraId, void *user)
 #ifdef TTYD_JP
     format = "%s";
 
-    static const char *buttonInputDisplay[] = {
+    static const char *const buttonInputDisplay[] = {
         "\x81\xA9",
         "\x81\xA8",
         "\x81\xAB",

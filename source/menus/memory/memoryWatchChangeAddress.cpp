@@ -16,8 +16,8 @@ static void selectedOptionChangeValues(Menu *menuPtr);
 static void selectedOptionAddPointerLevel(Menu *menuPtr);
 static void selectedOptionRemovePointerLevel(Menu *menuPtr);
 
-static const char *gOffsetsLimitReached = "The maximum amount of levels has been reached.";
-static const char *gNoOffsets = "There are currently no additional levels.";
+static const char *const gOffsetsLimitReached = "The maximum amount of levels has been reached.";
+static const char *const gNoOffsets = "There are currently no additional levels.";
 
 static const MenuOption gOptions[] {
     "Change Address/Pointer Levels",

@@ -10,7 +10,7 @@
 
 #include <cstdint>
 
-const char *GlitzPitOpponentSelector::gGlitzPitOpponents[TOTAL_GLITZ_PIT_OPPONENTS] = {
+const char *const GlitzPitOpponentSelector::gGlitzPitOpponents[TOTAL_GLITZ_PIT_OPPONENTS] = {
     "Rawk Hawk",
     "The Koopinator",
     "Chomp Country",

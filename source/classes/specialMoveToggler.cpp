@@ -11,10 +11,10 @@
 #include <cstdint>
 
 // Help text for the special move toggler window.
-static const char *gHelpText = "Press A to turn on/off\nPress B to cancel";
+static const char *const gHelpText = "Press A to turn on/off\nPress B to cancel";
 
 // Special moves to choose from.
-static const char *gSpecialMoves[TOTAL_SPECIAL_MOVES] = {
+static const char *const gSpecialMoves[TOTAL_SPECIAL_MOVES] = {
     "Sweet Treat",
     "Earth Tremor",
     "Clock Out",
@@ -241,7 +241,7 @@ void SpecialMoveToggler::draw()
     float textPosY = textPosYBase;
 
     // Draw the texts for each special move as well as the bools for whether they are enabled or not
-    const char **specialMovesPtr = gSpecialMoves;
+    const char *const *specialMovesPtr = gSpecialMoves;
     const uint32_t currentIndex = this->currentIndex;
 
     for (uint32_t i = 0; i < TOTAL_SPECIAL_MOVES; i++)

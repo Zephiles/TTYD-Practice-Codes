@@ -71,9 +71,11 @@ static const MenuFunctions gMainFuncs = {
     mainExit,
 };
 
-static const char *gInventoryIsEmpty = "The inventory is currently empty.";
-static const char *gInventoryIsFull = "The inventory is currently full.";
-static const char *gNotEnoughItemsToSwapMove = "There needs to be at least two items/\nbadges to be able to swap/move them.";
+static const char *const gInventoryIsEmpty = "The inventory is currently empty.";
+static const char *const gInventoryIsFull = "The inventory is currently full.";
+
+static const char *const gNotEnoughItemsToSwapMove =
+    "There needs to be at least two items/\nbadges to be able to swap/move them.";
 
 static void cancelAddItemFromId()
 {

@@ -125,7 +125,7 @@ static const MenuFunctions gFuncs = {
     exit,
 };
 
-const char *gCheatsAreaNames[CHEATS_TOTAL_AREAS][2] = {
+const char *const gCheatsAreaNames[CHEATS_TOTAL_AREAS][2] = {
     "gor", "Rogueport",
     "tik", "Rogueport Sewers",
     "hei", "Petal Meadows",

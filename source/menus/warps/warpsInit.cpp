@@ -20,12 +20,12 @@ static void draw(CameraId cameraId, void *user);
 static void exit();
 static void selectedOptionSelectWarp(Menu *menuPtr);
 
-static const char *gDestinations[] = {
+static const char *const gDestinations[] = {
     "gor_01",   "tik_00", "hei_00", "gon_00", "win_06", "mri_01", "tou_02", "tou_05", "usu_00", "jin_00", "muj_01", "dou_00",
     "rsh_02_a", "eki_00", "pik_00", "bom_00", "moo_00", "aji_00", "aji_13", "las_00", "las_09", "las_27", "jon_0x", "title",
 };
 
-static const char *gDestinationsDescriptions[] = {
+static const char *const gDestinationsDescriptions[] = {
     "Rogueport Central",
     "Rogueport Sewers - Underground Shop",
     "Petal Meadows - Entrance",
@@ -52,7 +52,8 @@ static const char *gDestinationsDescriptions[] = {
     "Title Screen",
 };
 
-const char *gWarpsMenuCannotWarpText = "To warp, you must have a file loaded and\nnot be in a battle nor a screen transition.";
+const char *const gWarpsMenuCannotWarpText =
+    "To warp, you must have a file loaded and\nnot be in a battle nor a screen transition.";
 
 WarpsMenu *gWarpsMenu = nullptr;
 
@@ -100,7 +101,7 @@ void warpsMenuInit(Menu *menuPtr)
 
 static void flagSetControls(MenuButtonInput button, uint8_t *currentIndexPtr)
 {
-    constexpr uint32_t totalOptions = sizeof(gDestinations) / sizeof(const char *);
+    constexpr uint32_t totalOptions = sizeof(gDestinations) / sizeof(const char *const);
     constexpr uint32_t totalRows = intCeil(totalOptions, WARPS_MENU_INIT_MAX_OPTIONS_PER_ROW);
     constexpr uint32_t totalOptionsPerPage = totalRows * WARPS_MENU_INIT_MAX_OPTIONS_PER_ROW;
 
@@ -204,7 +205,7 @@ static void drawSelectInitWarpInfo()
 
     // Make sure the current index is valid
     WarpsMenu *warpsMenuPtr = gWarpsMenu;
-    constexpr uint32_t totalWarpOptions = sizeof(gDestinations) / sizeof(const char *);
+    constexpr uint32_t totalWarpOptions = sizeof(gDestinations) / sizeof(const char *const);
     uint32_t currentIndex = gWarpsMenu->getCurrentIndex();
 
     if (currentIndex >= totalWarpOptions)
@@ -217,7 +218,7 @@ static void drawSelectInitWarpInfo()
     // Draw each warp option
     const bool selectingWarp = menuPtr->flagIsSet(WarpsMenuInitFlag::WARPS_MENU_INIT_FLAG_SELECTING_WARP_OPTION);
     constexpr uint32_t totalWarpRows = intCeil(totalWarpOptions, WARPS_MENU_INIT_MAX_OPTIONS_PER_ROW);
-    const char **destinationsPtr = gDestinations;
+    const char *const *destinationsPtr = gDestinations;
     constexpr float lineDecrement = LINE_HEIGHT_FLOAT * scale;
     constexpr float posXIncrement = 100.f;
 
@@ -306,7 +307,7 @@ static uint32_t warpToMap(uint32_t index)
     }
 
     // Make sure the index is valid
-    constexpr uint32_t totalOptions = sizeof(gDestinations) / sizeof(const char *);
+    constexpr uint32_t totalOptions = sizeof(gDestinations) / sizeof(const char *const);
     if (index >= totalOptions)
     {
         return WarpsMenuWarpToMapReturnValue::WARPS_MENU_WARP_TO_MAP_INVALID_INDEX;

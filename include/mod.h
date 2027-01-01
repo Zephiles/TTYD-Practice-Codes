@@ -38,7 +38,7 @@
         ((flagsPtr)[(flag) / bitsPerWord] ^= (1UL << ((flag) % bitsPerWord))); \
     } while (0)
 
-#define VERSION_STRING "v4.4.1-dev6 (ASE Edition)"
+#define VERSION_STRING "v4.4.1-dev7 (ASE Edition)"
 
 // Order in which things are drawn; drawn from lowest to highest
 
@@ -344,8 +344,8 @@ class Mod
 };
 
 extern Mod *gMod;
-extern const char *gHelpTextButtonCombo;
-extern const char *gHelpTextAConfirmBCancel;
-extern const char *gTimeStringFormat;
+extern const char *const gHelpTextButtonCombo;
+extern const char *const gHelpTextAConfirmBCancel;
+extern const char *const gTimeStringFormat;
 
 #endif

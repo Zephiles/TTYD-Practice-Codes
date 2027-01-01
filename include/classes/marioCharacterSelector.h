@@ -106,7 +106,7 @@ class MarioCharacterSelector: private OptionSelector
     void draw() const { this->OptionSelector::draw(); }
 
     // Array of available characters that Mario can be to select from.
-    static const char *gMarioCharactersStrings[TOTAL_MARIO_CHARACTERS];
+    static const char *const gMarioCharactersStrings[TOTAL_MARIO_CHARACTERS];
 };
 
 #endif

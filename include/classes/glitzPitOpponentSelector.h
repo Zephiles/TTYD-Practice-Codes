@@ -141,7 +141,7 @@ class GlitzPitOpponentSelector: private OptionSelector
     void draw() const { this->OptionSelector::draw(); }
 
     // Array of available Glitz Pit opponents to select from.
-    static const char *gGlitzPitOpponents[TOTAL_GLITZ_PIT_OPPONENTS];
+    static const char *const gGlitzPitOpponents[TOTAL_GLITZ_PIT_OPPONENTS];
 };
 
 #endif

@@ -276,7 +276,7 @@ static void drawBattlesActors()
     uint32_t indexStart = currentPage * BATTLES_SELECT_ACTOR_TOTAL_ACTORS_PER_PAGE;
     const uint32_t maxIndex = getbattlesMenuInitMaxIndex();
     const uint32_t currentIndex = menuPtr->getCurrentIndex();
-    const char **battleActorsPtr = gBattleActors;
+    const char *const *battleActorsPtr = gBattleActors;
 
     for (uint32_t i = indexStart; i < (indexStart + BATTLES_SELECT_ACTOR_TOTAL_ACTORS_PER_PAGE); i++)
     {

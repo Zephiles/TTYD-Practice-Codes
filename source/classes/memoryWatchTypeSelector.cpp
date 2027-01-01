@@ -6,7 +6,7 @@
 
 #include <cstdint>
 
-const char *MemoryWatchTypeSelector::gMemoryWatchTypeStrings[TOTAL_MEMORY_WATCH_TYPES] = {
+const char *const MemoryWatchTypeSelector::gMemoryWatchTypeStrings[TOTAL_MEMORY_WATCH_TYPES] = {
     "int8_t",
     "int16_t",
     "int32_t",

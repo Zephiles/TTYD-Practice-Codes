@@ -5,7 +5,7 @@
 #include <cstdint>
 
 // `Yes`/`No` options to select in the confirmation window.
-static const char *gYesNoStrings[] = {
+static const char *const gYesNoStrings[] = {
     "Yes",
     "No",
 };
@@ -17,7 +17,7 @@ void ConfirmationWindow::init(const Window *parentWindow, const char *helpText)
 
 void ConfirmationWindow::init(const Window *parentWindow, const char *helpText, uint8_t windowAlpha)
 {
-    constexpr uint32_t totalOptions = sizeof(gYesNoStrings) / sizeof(const char *);
+    constexpr uint32_t totalOptions = sizeof(gYesNoStrings) / sizeof(const char *const);
     this->OptionSelector::init(helpText, gYesNoStrings, totalOptions, 1, parentWindow, windowAlpha, 20.f);
 
     // Start on no

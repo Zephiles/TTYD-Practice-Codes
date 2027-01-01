@@ -24,9 +24,11 @@ static void selectedOptionDeleteSettingsFile(Menu *menuPtr);
 static void selectedOptionLoadSettings(Menu *menuPtr);
 static void selectedOptionSaveSettings(Menu *menuPtr);
 
-static const char *gFileNotFound = "The Settings file was not found on the memory card.";
-static const char *gMemoryCardInUse = "The memory card is currently already in use.";
-static const char *gInvalidVersionText = "The Settings file's version does not support\nthis version of the Practice Codes";
+static const char *const gFileNotFound = "The Settings file was not found on the memory card.";
+static const char *const gMemoryCardInUse = "The memory card is currently already in use.";
+
+static const char *const gInvalidVersionText =
+    "The Settings file's version does not support\nthis version of the Practice Codes";
 
 SettingsMenu *gSettingsMenu = nullptr;
 

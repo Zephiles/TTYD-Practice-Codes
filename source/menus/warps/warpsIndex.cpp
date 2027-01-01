@@ -24,7 +24,7 @@ static void draw(CameraId cameraId, void *user);
 static void selectedOptionNewMapOrEntranceId(Menu *menuPtr);
 static void selectedOptionWarp(Menu *menuPtr);
 
-static const char *gUnusedMaps[WARPS_INDEX_TOTAL_UNUSED_MAPS] = {
+static const char *const gUnusedMaps[WARPS_INDEX_TOTAL_UNUSED_MAPS] = {
     "tik_09",
     "tik_10",
     "tik_14",
@@ -267,7 +267,7 @@ const char *getMapFromIndex(uint32_t index)
     }
 
     // Check for the unused maps
-    const char **unusedMapsPtr = gUnusedMaps;
+    const char *const *unusedMapsPtr = gUnusedMaps;
     switch (index)
     {
         case 18:
@@ -345,13 +345,15 @@ const char *getMapFromIndex(uint32_t index)
     }
 
     const uint32_t worldDataPtrRaw = reinterpret_cast<uint32_t>(worldData.unk_18);
-    return *reinterpret_cast<const char **>(*reinterpret_cast<uint32_t *>(worldDataPtrRaw + 0x10) + counter + (newIndex * 0x8));
+
+    return *reinterpret_cast<const char *const *>(*reinterpret_cast<uint32_t *>(worldDataPtrRaw + 0x10) + counter +
+                                                  (newIndex * 0x8));
 }
 
 MapData *mapDataPtrHandleUnusedMaps(const char *mapName)
 {
     // Check if the current map is unused
-    const char **unusedMapsPtr = gUnusedMaps;
+    const char *const *unusedMapsPtr = gUnusedMaps;
 
     for (uint32_t i = 0; i < WARPS_INDEX_TOTAL_UNUSED_MAPS; i++)
     {

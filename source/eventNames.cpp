@@ -6,7 +6,7 @@
 // Place the event names for both the Cheats and Warps menus here to avoid a lot of duplicate text
 
 #ifdef TTYD_JP
-const char *gCheatsEventNames[CHEATS_TOTAL_EVENT_NAMES] = {
+const char *const gCheatsEventNames[CHEATS_TOTAL_EVENT_NAMES] = {
     "Prologue",
     "Plaza",
     "Mario's House",
@@ -415,7 +415,7 @@ const char *gCheatsEventNames[CHEATS_TOTAL_EVENT_NAMES] = {
     "Return to Rogueport",
 };
 
-const char *gWarpsEventNames[WARPS_TOTAL_EVENT_NAMES] = {
+const char *const gWarpsEventNames[WARPS_TOTAL_EVENT_NAMES] = {
     "Prologue",
     "Plaza",
     "Mario's House",

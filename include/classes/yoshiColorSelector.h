@@ -89,7 +89,7 @@ class YoshiColorSelector: private OptionSelector
     void draw() const { this->OptionSelector::draw(); }
 
     // Array of available Yoshi colors to select from.
-    static const char *gYoshiColorsStrings[TOTAL_YOSHI_COLORS];
+    static const char *const gYoshiColorsStrings[TOTAL_YOSHI_COLORS];
 };
 
 #endif

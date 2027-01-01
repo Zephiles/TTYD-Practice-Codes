@@ -81,7 +81,7 @@ struct BattlesMenuIndexAndActors
 };
 
 extern BattlesMenu *gBattlesMenu;
-extern const char *gBattleActors[TOTAL_BATTLE_UNIT_TYPES];
+extern const char *const gBattleActors[TOTAL_BATTLE_UNIT_TYPES];
 
 INLINE_FUNC uint32_t getbattlesMenuInitMaxIndex()
 {

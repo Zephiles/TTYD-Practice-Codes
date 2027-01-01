@@ -45,7 +45,7 @@ void FollowerSelector::init(const Window *parentWindow)
 void FollowerSelector::init(const Window *parentWindow, uint8_t windowAlpha)
 {
     this->OptionSelector::init(gHelpTextAConfirmBCancel,
-                               const_cast<const char **>(this->gFollowerOptions.options),
+                               this->gFollowerOptions.options,
                                TOTAL_FOLLOWERS,
                                2,
                                parentWindow,

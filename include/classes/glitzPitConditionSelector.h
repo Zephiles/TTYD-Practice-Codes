@@ -142,7 +142,7 @@ class GlitzPitConditionSelector: private OptionSelector
     void draw() const { this->OptionSelector::draw(); }
 
     // Array of available Glitz Pit conditions to select from.
-    static const char *gGlitzPitConditions[TOTAL_GLITZ_PIT_CONDITIONS_MAJOR_LEAGUE];
+    static const char *const gGlitzPitConditions[TOTAL_GLITZ_PIT_CONDITIONS_MAJOR_LEAGUE];
 };
 
 #endif

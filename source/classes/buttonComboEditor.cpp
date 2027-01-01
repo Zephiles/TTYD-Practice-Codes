@@ -12,7 +12,7 @@
 #include <cinttypes>
 
 // Help text for the button combo editor window.
-static const char *gHelpText =
+static const char *const gHelpText =
     "Hold the button(s) for 3 seconds to set the\nnew button combo\n\nPress B three times in succession to cancel";
 
 void ButtonComboEditor::init(const Window *parentWindow)
